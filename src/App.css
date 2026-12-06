@@ -1,0 +1,132 @@
+/* =========================================================
+   App.css — styles for the page layout and movie cards
+   ========================================================= */
+
+/* ---------- Main container ---------- */
+main {
+  max-width: 1200px; /* content does not stretch too wide */
+  margin: 0 auto; /* center it on the page */
+  padding: 24px 16px;
+}
+
+main > h1 {
+  font-size: 32px;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+main > p {
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+
+/* ---------- Catalog header ---------- */
+.catalog-page h2 {
+  font-size: 22px;
+  /* small orange line on the left, like a section title */
+  border-left: 4px solid var(--accent);
+  padding-left: 10px;
+}
+
+.catalog-length {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin: 4px 0 20px;
+}
+
+/* ---------- Grid of movies ---------- */
+.movie-list {
+  display: grid;
+  /* as many columns as fit, each at least 180px wide */
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+/* ---------- One movie card ---------- */
+.movie-card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius);
+  overflow: hidden; /* cut the image corners to match the radius */
+  cursor: pointer;
+  /* "transition" makes hover changes smooth instead of instant */
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.movie-card:hover {
+  transform: translateY(-4px); /* card lifts up a little */
+  background-color: var(--bg-hover);
+}
+
+/* Poster image */
+.movie-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3; /* standard poster shape */
+  object-fit: cover; /* fill the box without stretching */
+  transition: opacity 0.2s;
+}
+
+.movie-card:hover img {
+  opacity: 0.85;
+}
+
+/* Movie title */
+.movie-card h2 {
+  font-size: 16px;
+  padding: 10px 12px 4px;
+  color: var(--text);
+}
+
+.movie-card:hover h2 {
+  color: var(--accent);
+}
+
+/* Description and year */
+.movie-card p {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 0 12px;
+}
+
+/* Description: show only 3 lines, then "..." */
+.movie-card p:nth-of-type(1) {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Year: last paragraph, with space at the bottom of the card */
+.movie-card p:last-of-type {
+  padding-top: 6px;
+  padding-bottom: 12px;
+  color: var(--accent);
+}
+
+/* ---------- Search ---------- */
+.search-input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 16px;
+  color: var(--text);
+  background-color: var(--bg-card);
+  border: 1px solid #333;
+  border-radius: var(--radius);
+  outline: none;
+}
+
+/* Orange border when the user clicks into the field */
+.search-input:focus {
+  border-color: var(--accent);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-info {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  margin-bottom: 24px; /* space between search and the movie grid */
+}

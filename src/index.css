@@ -1,0 +1,35 @@
+/* =========================================================
+   index.css — GLOBAL styles (colors, fonts, page background)
+   ========================================================= */
+
+/* 1. CSS variables: change a color here and it changes everywhere */
+:root {
+  --bg: #141414; /* page background (almost black) */
+  --bg-card: #1f1f1f; /* card / input background */
+  --bg-hover: #2a2a2a; /* card background on hover */
+  --text: #e6e6e6; /* main text */
+  --text-muted: #9a9a9a; /* secondary (grey) text */
+  --accent: #f5a623; /* orange accent, like HDRezka */
+  --radius: 8px; /* rounded corners */
+}
+
+/* 2. Reset: remove default browser margins, make sizes predictable */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 3. The whole page */
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+/* Links use the accent color */
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
