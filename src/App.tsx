@@ -8,27 +8,29 @@ function App() {
   function handleSelectedMovie(movie: Movie) {
     setSelectedMovie(movie);
   }
+  function handleBack() {
+    setSelectedMovie(null);
+  }
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
   if (selectedMovie !== null) {
-    return <MoviePage movie={selectedMovie} />;
+    return <MoviePage movie={selectedMovie} handleBack={handleBack} />;
   } else {
     return (
-      <Fragment>
+      <main>
+        {" "}
+        <h1>Home Cinema</h1>
+        <p>
+          Welcome to the Home Cinema app!Here we will give you the best
+          experience for managing and enjoying your home cinema setup.
+        </p>
         <CatalogPage onSelectMovie={handleSelectedMovie} />
-        <button onClick={() => setSelectedMovie(Movies[0])}>
-          Select First Movie
-        </button>
-      </Fragment>
+        <button onClick={handleBack}>Back to catalog</button>
+      </main>
     );
   }
 
   // return (
-  //   <main>
-  //     <h1>Home Cinema</h1>
-  //     <p>
-  //       Welcome to the Home Cinema app!Here we will give you the best experience
-  //       for managing and enjoying your home cinema setup.
-  //     </p>
+
   //
   //     <CatalogPage />
   //     <MoviePage />

@@ -1,9 +1,8 @@
 import type { Movie } from "../../types/movie";
 import MovieCard from "./MovieCard";
-import type { onSelectMovie } from "../../pages/CatalogPage";
 type MovieListProps = {
   movies: Movie[];
-  onSelectMovie: onSelectMovie;
+  onSelectMovie: (movie: Movie) => void;
 };
 
 function MovieList({ movies, onSelectMovie }: MovieListProps) {

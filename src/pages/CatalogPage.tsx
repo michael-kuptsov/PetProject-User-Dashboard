@@ -8,6 +8,7 @@ export type CatalogPageProps = {
 };
 
 function CatalogPage({ onSelectMovie }: CatalogPageProps) {
+  const [selectedGenre, setSelectedGenre] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
   const [submittedSearchTerm, setSubmittedSearchTerm] = useState("");
   const filteredMovies = movies.filter((movie) =>
@@ -34,6 +35,16 @@ function CatalogPage({ onSelectMovie }: CatalogPageProps) {
       <p className="search-info">
         Type to search for films by title - {submittedSearchTerm}
       </p>
+
+      <p className="movie-genres">Selected genre: {selectedGenre}</p>
+      <select name="genre" id="genre" value={selectedGenre} onChange={(e) => setSelectedGenre(e.target.value)}>
+        <option value="All genres">All genres</option>
+        <option value="Action">Action</option>
+        <option value="Comedy">Comedy</option>
+        <option value="Drama">Drama</option>
+        <option value="Horror">Horror</option>
+        <option value="Romance">Romance</option>
+      </select>
 
       <MovieList movies={filteredMovies} onSelectMovie={onSelectMovie} />
     </div>
