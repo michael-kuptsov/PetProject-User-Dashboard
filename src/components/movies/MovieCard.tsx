@@ -12,7 +12,7 @@ function MovieCard({ movie, onSelectMovie }: MovieCardProps) {
       <p>{movie.description}</p>
       <p>Year: {movie.year}</p>
       
-      {onSelectMovie && <button onClick={() => onSelectMovie?.(movie)}>More about movie</button>}
+      {onSelectMovie && <button className="btn" onClick={() => onSelectMovie?.(movie)}>More about movie</button>}
 
     </article>
   );

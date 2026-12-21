@@ -8,23 +8,33 @@ export type CatalogPageProps = {
 };
 
 function CatalogPage({ onSelectMovie }: CatalogPageProps) {
-  const [selectedGenre, setSelectedGenre] = useState("");
+  const [selectedGenre, setSelectedGenre] = useState("All genres");
   const [searchTerm, setSearchTerm] = useState("");
   const [submittedSearchTerm, setSubmittedSearchTerm] = useState("");
-  const filteredMovies = movies.filter((movie) =>
-    movie.title.toLowerCase().includes(submittedSearchTerm.toLowerCase()),
-  );
+  const filteredMovies = movies.filter((movie) => {
+    return (
+      movie.title.toLowerCase().includes(submittedSearchTerm.toLowerCase()) &&
+      (selectedGenre === "All genres" || movie.genre.includes(selectedGenre))
+    );
+  });
 
   return (
     <div className="catalog-page">
       <h2>Film Catalog</h2>
-      <p className="catalog-length">{movies.length} films available</p>
+      <div>
+        {" "}
+        <p className="catalog-length">
+          {filteredMovies.length > 0 ? filteredMovies.length : "No"} films
+          available
+        </p>
+      </div>
 
       <input
         className="search-input"
         type="text"
         placeholder="Search films..."
         value={searchTerm}
+        maxLength={50}
         onChange={(e) => setSearchTerm(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === "Enter") {
@@ -37,7 +47,12 @@ function CatalogPage({ onSelectMovie }: CatalogPageProps) {
       </p>
 
       <p className="movie-genres">Selected genre: {selectedGenre}</p>
-      <select name="genre" id="genre" value={selectedGenre} onChange={(e) => setSelectedGenre(e.target.value)}>
+      <select
+        name="genre"
+        id="genre"
+        value={selectedGenre}
+        onChange={(e) => setSelectedGenre(e.target.value)}
+      >
         <option value="All genres">All genres</option>
         <option value="Action">Action</option>
         <option value="Comedy">Comedy</option>

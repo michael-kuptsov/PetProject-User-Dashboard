@@ -24,7 +24,6 @@ function App() {
           experience for managing and enjoying your home cinema setup.
         </p>
         <CatalogPage onSelectMovie={handleSelectedMovie} />
-        <button onClick={handleBack}>Back to catalog</button>
       </main>
     );
   }

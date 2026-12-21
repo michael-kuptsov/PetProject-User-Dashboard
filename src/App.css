@@ -130,3 +130,146 @@ main > p {
   margin-top: 6px;
   margin-bottom: 24px; /* space between search and the movie grid */
 }
+
+/* ---------- Genre filter ---------- */
+/* Text "Selected genre: ..." above the dropdown */
+.movie-genres {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+/* The dropdown. It has no class, so we find it
+   as "a <select> inside .catalog-page" */
+.catalog-page select {
+  padding: 10px 14px;
+  font-size: 15px;
+  color: var(--text);
+  background-color: var(--bg-card);
+  border: 1px solid #333;
+  border-radius: var(--radius);
+  cursor: pointer; /* hand cursor = "you can click me" */
+  margin-bottom: 24px; /* space between the filter and the movie grid */
+}
+
+/* Same orange border as the search field when clicked */
+.catalog-page select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* ---------- Buttons ---------- */
+/* One style for ALL buttons: just add className="btn" */
+.btn {
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #141414; /* dark text on orange */
+  background-color: var(--accent);
+  border: none; /* remove the default grey browser border */
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.85; /* a bit lighter on hover */
+}
+
+/* Button inside a movie card: space around it, full card width */
+.movie-card .btn {
+  display: block;
+  width: calc(100% - 24px); /* card width minus 12px on each side */
+  margin: 0 12px 12px;
+}
+
+/* ---------- Movie page (one movie) ---------- */
+/* The page itself: not wider than 900px, centered */
+.movie-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* On this page the card is NOT a small tile.
+   We use a grid: poster on the left, text on the right. */
+.movie-page .movie-card {
+  display: grid;
+  grid-template-columns: 300px 1fr; /* left column 300px, right = the rest */
+  grid-template-rows: auto auto 1fr; /* title, description, year */
+  column-gap: 32px;
+  padding: 24px;
+  margin-bottom: 24px;
+  cursor: default; /* not clickable here */
+}
+
+/* Turn off the "lift on hover" effect from the catalog */
+.movie-page .movie-card:hover {
+  transform: none;
+  background-color: var(--bg-card);
+}
+
+.movie-page .movie-card:hover img {
+  opacity: 1;
+}
+
+/* Poster: left column, takes all 3 rows */
+.movie-page .movie-card img {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  border-radius: var(--radius);
+}
+
+/* Title and texts: right column */
+.movie-page .movie-card h2,
+.movie-page .movie-card p {
+  grid-column: 2;
+  padding: 0;
+}
+
+.movie-page .movie-card h2 {
+  font-size: 32px;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+/* Show the FULL description here (the catalog cuts it to 3 lines) */
+.movie-page .movie-card p {
+  font-size: 17px;
+  color: var(--text);
+  display: block;
+  -webkit-line-clamp: unset;
+}
+
+.movie-page .movie-card p:last-of-type {
+  margin-top: 12px;
+  color: var(--accent);
+}
+
+/* Actors / Genre / Rating lines under the card */
+.movie-info {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.movie-page .btn {
+  margin-top: 16px;
+}
+
+/* Small screens (phones): poster on top, text below */
+@media (max-width: 600px) {
+  .movie-page .movie-card {
+    grid-template-columns: 1fr; /* only one column */
+  }
+
+  .movie-page .movie-card img {
+    grid-row: auto;
+    max-width: 260px;
+    margin: 0 auto 16px; /* center the poster */
+  }
+
+  .movie-page .movie-card h2,
+  .movie-page .movie-card p {
+    grid-column: 1;
+  }
+}
