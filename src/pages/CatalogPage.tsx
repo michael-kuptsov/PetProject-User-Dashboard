@@ -5,12 +5,17 @@ import type { Movie } from "../types/movie";
 
 export type CatalogPageProps = {
   onSelectMovie: (movie: Movie) => void;
+  selectedGenre: string;
+  setSelectedGenre: (genre: string) => void;
+  searchTerm: string;
+  setSearchTerm: (term: string) => void;
+  submittedSearchTerm: string;
+  setSubmittedSearchTerm: (term: string) => void;
 };
 
-function CatalogPage({ onSelectMovie }: CatalogPageProps) {
-  const [selectedGenre, setSelectedGenre] = useState("All genres");
-  const [searchTerm, setSearchTerm] = useState("");
-  const [submittedSearchTerm, setSubmittedSearchTerm] = useState("");
+const filmGenres = Array.from(new Set(movies.flatMap((movie) => movie.genre)));// Проходим мапом по всему убираем повторяюбшиеся и делаем обратно массив
+function CatalogPage({ onSelectMovie, selectedGenre, setSelectedGenre, searchTerm, setSearchTerm, submittedSearchTerm, setSubmittedSearchTerm }: CatalogPageProps) {
+  
   const filteredMovies = movies.filter((movie) => {
     return (
       movie.title.toLowerCase().includes(submittedSearchTerm.toLowerCase()) &&
@@ -54,11 +59,11 @@ function CatalogPage({ onSelectMovie }: CatalogPageProps) {
         onChange={(e) => setSelectedGenre(e.target.value)}
       >
         <option value="All genres">All genres</option>
-        <option value="Action">Action</option>
-        <option value="Comedy">Comedy</option>
-        <option value="Drama">Drama</option>
-        <option value="Horror">Horror</option>
-        <option value="Romance">Romance</option>
+        {filmGenres.map((genre) => (
+          <option key={genre} value={genre}>
+            {genre}
+          </option>
+        ))}
       </select>
 
       <MovieList movies={filteredMovies} onSelectMovie={onSelectMovie} />
